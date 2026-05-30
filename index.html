@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Undangan Joging Bersama</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+/* Background Animasi */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+overflow:hidden;
+z-index:-1;
+}
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,0.08);
+animation:float 15s infinite linear;
+}
+
+.circle:nth-child(1){
+width:250px;
+height:250px;
+left:10%;
+top:70%;
+}
+
+.circle:nth-child(2){
+width:150px;
+height:150px;
+left:70%;
+top:80%;
+animation-duration:18s;
+}
+
+.circle:nth-child(3){
+width:300px;
+height:300px;
+left:80%;
+top:20%;
+animation-duration:22s;
+}
+
+.circle:nth-child(4){
+width:200px;
+height:200px;
+left:30%;
+top:10%;
+animation-duration:17s;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:25px;
+max-width:700px;
+width:100%;
+box-shadow:0 0 30px rgba(255,255,255,0.1);
+animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.small{
+letter-spacing:4px;
+font-size:14px;
+text-transform:uppercase;
+color:#94a3b8;
+margin-bottom:15px;
+}
+
+h1{
+font-size:4rem;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+h1 span{
+display:block;
+}
+
+.info{
+font-size:1.2rem;
+line-height:2;
+margin-top:20px;
+color:#e2e8f0;
+}
+
+.highlight{
+font-weight:bold;
+color:white;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:35px;
+flex-wrap:wrap;
+}
+
+.box{
+background:rgba(255,255,255,0.1);
+padding:15px;
+border-radius:15px;
+min-width:90px;
+}
+
+.box h2{
+font-size:2rem;
+}
+
+.box p{
+font-size:0.8rem;
+letter-spacing:2px;
+}
+
+.btn{
+display:inline-block;
+margin-top:35px;
+padding:15px 35px;
+background:white;
+color:black;
+text-decoration:none;
+border-radius:50px;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.section{
+padding:100px 20px;
+text-align:center;
+}
+
+.section h2{
+font-size:2.5rem;
+margin-bottom:20px;
+}
+
+.section p{
+max-width:700px;
+margin:auto;
+line-height:2;
+color:#cbd5e1;
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:2.8rem;
+}
+
+.card{
+padding:30px 20px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+</div>
+
+<section class="hero">
+
+<div class="card">
+
+<div class="small">
+Undangan Spesial
+</div>
+
+<h1>
+<span>Joging</span>
+<span>Bersama</span>
+</h1>
+
+<div class="info">
+Mengundang seluruh anggota <span class="highlight">Jamban Larut</span><br>
+untuk mengikuti kegiatan joging bersama.
+<br><br>
+
+<span class="highlight">14 Juni 2026</span><br>
+Siring
+</div>
+
+<div class="countdown">
+
+<div class="box">
+<h2 id="days">0</h2>
+<p>Hari</p>
+</div>
+
+<div class="box">
+<h2 id="hours">0</h2>
+<p>Jam</p>
+</div>
+
+<div class="box">
+<h2 id="minutes">0</h2>
+<p>Menit</p>
+</div>
+
+<div class="box">
+<h2 id="seconds">0</h2>
+<p>Detik</p>
+</div>
+
+</div>
+
+<a href="#" class="btn">
+Hadir Bersama
+</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Sampai Bertemu di Siring</h2>
+
+<p>
+Jangan Kada Ingat!
+</p>
+
+</section>
+
+<script>
+
+const targetDate = new Date("June 14, 2026 06:00:00").getTime();
+
+setInterval(() => {
+
+const now = new Date().getTime();
+const distance = targetDate - now;
+const days = Math.floor(distance / (1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
